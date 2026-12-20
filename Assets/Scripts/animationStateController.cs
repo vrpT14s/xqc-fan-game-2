@@ -36,7 +36,7 @@ public class animationStateController : MonoBehaviour
         float zDragAcc = 2.0f;
         
         zMaxSpeed = runPressed 
-        ? 2.0f 
+        ? 4.0f 
         : Mathf.MoveTowards(zMaxSpeed, 1.0f, zDragAcc * Time.deltaTime);
         
         float xDragAcc = 3.0f;

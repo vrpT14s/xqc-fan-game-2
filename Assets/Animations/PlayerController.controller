@@ -122,7 +122,7 @@ BlendTree:
   - serializedVersion: 2
     m_Motion: {fileID: 7400000, guid: 7cd1de0ea17ef3145b8640b60b209786, type: 2}
     m_Threshold: 0.24489798
-    m_Position: {x: 0, y: 2}
+    m_Position: {x: 0, y: 4}
     m_TimeScale: 1
     m_CycleOffset: 0
     m_DirectBlendParameter: Blend
