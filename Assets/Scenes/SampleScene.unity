@@ -180,10 +180,13 @@ PrefabInstance:
       addedObject: {fileID: 311459050}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3f9efcb158f538341991506c63ee6120, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 311459052}
+      addedObject: {fileID: 311459056}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3f9efcb158f538341991506c63ee6120, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 311459056}
+      addedObject: {fileID: 311459057}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3f9efcb158f538341991506c63ee6120, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 311459058}
   m_SourcePrefab: {fileID: 100100000, guid: 3f9efcb158f538341991506c63ee6120, type: 3}
 --- !u!1 &311459049 stripped
 GameObject:
@@ -212,21 +215,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &311459052
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 311459049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97558d3feb0224d4eb577608bbc34e90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  acceleration: 0.1
-  deceleration: 0.5
-  controller: {fileID: 0}
 --- !u!4 &311459055 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3f9efcb158f538341991506c63ee6120, type: 3}
@@ -257,6 +245,55 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.76, z: 0}
+--- !u!114 &311459057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 311459049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: 
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
+--- !u!114 &311459058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 311459049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97558d3feb0224d4eb577608bbc34e90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::animationStateController
+  walkAcc: {x: 3, y: 0, z: 1}
+  runAcc: {x: 3, y: 0, z: 3}
+  maxSpeed: {x: 1.5, y: 1, z: 4}
+  dragDecel: {x: 3, y: 0, z: 2}
+  backAcc: 1
+  playerInput: {fileID: 311459057}
+  controller: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -562,7 +599,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1250215888}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06519552, y: 0.037891038, z: -0.0024773867, w: 0.9971498}
+  m_LocalRotation: {x: 0.06521497, y: 0.029009193, z: -0.0018966744, w: 0.9974477}
   m_LocalPosition: {x: 2.15082, y: 1.2, z: -9.704741}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -719,7 +756,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1627702457}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06519551, y: 0.037891027, z: -0.0024773856, w: 0.9971498}
+  m_LocalRotation: {x: 0.06521496, y: 0.029009191, z: -0.0018966742, w: 0.9974477}
   m_LocalPosition: {x: 2.15082, y: 1.2, z: -9.704741}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
