@@ -4,13 +4,10 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+	public float gravity = -20.0f;
+	public float groundedStickForce = -2.0f;
+	float verticalVelocity;
 
-	/*
-        float xAcc = 3.0f;
-        float zAcc = runPressed ? 3.0f : 1.0f;
-        float xMaxSpeed = 2.0f;
-        float zDragAcc = 2.0f;
-		*/
     public Vector3 walkAcc = new Vector3(3.5f, 0.0f, 1.0f);
     public Vector3 runAcc = new Vector3(8.0f, 0.0f, 3.0f);
 	public Vector3 maxSpeed = new Vector3(2.0f, 0.0f, 4.0f);
@@ -60,6 +57,8 @@ public class PlayerController : MonoBehaviour
     public CharacterController controller;
     void Start()
     {
+		if (controller == null)
+			controller = GetComponent<CharacterController>();
 		Cursor.lockState = CursorLockMode.Locked;
         animator = GetComponent<Animator>();
         VelocityXHash = Animator.StringToHash("VelocityX");
@@ -108,12 +107,35 @@ public class PlayerController : MonoBehaviour
         velocity.z = Mathf.Clamp(velocity.z, BackwardsSpeed, zMaxSpeed);
         velocity.x = Mathf.Clamp(velocity.x, -maxSpeed.x, +maxSpeed.x);
 
-		transform.Translate(0, 0, velocity.z * Time.deltaTime, Space.Self);
-		transform.Translate(velocity.x * Time.deltaTime, 0, 0, Space.Self);
+		//transform.Translate(0, 0, velocity.z * Time.deltaTime, Space.Self);
+		//transform.Translate(velocity.x * Time.deltaTime, 0, 0, Space.Self);
+		if (controller.isGrounded && verticalVelocity < 0.0f)
+			verticalVelocity = groundedStickForce;
+		else
+			verticalVelocity += gravity * Time.deltaTime;
+
+		Vector3 worldMove = transform.TransformDirection(new Vector3(velocity.x, 0.0f, velocity.z));
+		worldMove.y = verticalVelocity;
+		controller.Move(worldMove * Time.deltaTime);
 
 
 		transform.Rotate(0, rawInputLook.x * angleMultiplier * Time.deltaTime, 0);
 		animator.SetFloat(VelocityXHash, velocity.x);
 		animator.SetFloat(VelocityZHash, velocity.z);
     }
+	public float pushPower = 10.0f;
+
+	void OnControllerColliderHit(ControllerColliderHit hit)
+	{
+		Rigidbody body = hit.collider.attachedRigidbody;
+		if (body == null || body.isKinematic)
+			return;
+
+		// Don't push objects we're standing on
+		if (hit.moveDirection.y < -0.3f)
+			return;
+
+		Vector3 pushDir = new Vector3(hit.moveDirection.x, 0, hit.moveDirection.z);
+		body.linearVelocity = pushDir * pushPower;
+	}
 }
