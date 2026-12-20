@@ -23,21 +23,24 @@ public class InteractionSystem : MonoBehaviour {
 		if (canInteract && currentInteractable is not null)
 			currentInteractable.Interact();
 	}
-	void Update() {
+	void Update()
+	{
 		IInteractable hitInteractable = null;
-		Vector3 origin = playerTransform.position;
-		Vector3 forward = playerTransform.forward;
 
-		// 1. Sweep forward for things slightly out
-		bool hitSomething = Physics.SphereCast(
-			origin,
-			sphereRadius,
-			forward,
-			out RaycastHit hit,
-			interactDistance,
-			interactMask,
-			QueryTriggerInteraction.Ignore
-		);
+		Vector3 origin = playerTransform.position + Vector3.up * 0.3f;
+		Vector3 halfExtents = new Vector3(sphereRadius, sphereRadius * 1.5f, sphereRadius * 0.5f);
+		Quaternion orientation = playerTransform.rotation;
+
+		bool hitSomething = Physics.BoxCast(
+				origin,
+				halfExtents,
+				playerTransform.forward,
+				out RaycastHit hit,
+				orientation,
+				interactDistance,
+				interactMask,
+				QueryTriggerInteraction.Ignore
+				);
 
 		if (hitSomething)
 		{
@@ -45,13 +48,13 @@ public class InteractionSystem : MonoBehaviour {
 		}
 		else
 		{
-			// 2. Catch cubes already overlapping the start sphere / right in your face
-			Collider[] nearby = Physics.OverlapSphere(
-				origin + forward * (sphereRadius * 0.75f),
-				sphereRadius,
-				interactMask,
-				QueryTriggerInteraction.Ignore
-			);
+			Collider[] nearby = Physics.OverlapBox(
+					origin + playerTransform.forward * (interactDistance * 0.35f),
+					halfExtents,
+					orientation,
+					interactMask,
+					QueryTriggerInteraction.Ignore
+					);
 
 			foreach (Collider col in nearby)
 			{
@@ -78,37 +81,3 @@ public class InteractionSystem : MonoBehaviour {
 			OnInteract();
 	}
 }
-    //void Update() {
-	//	//if (Physics.Raycast(playerTransform.position, playerTransform.forward, out hit, 3.0f /*distance*/)) {
-	//	if (Physics.SphereCast(
-	//			playerTransform.position,
-	//			sphereRadius,
-	//			playerTransform.forward,
-	//			out RaycastHit hit,
-	//			interactDistance,
-	//			interactMask,
-	//			QueryTriggerInteraction.Ignore)) {
-	//		canInteract = hit.collider.TryGetComponent(out IInteractable newInteractable);
-	//		if (hovering) {
-	//			if (!canInteract || newInteractable != currentInteractable) {
-	//				if (currentInteractable is not null)
-	//					currentInteractable.OnHoverExit();
-	//				hovering = false;
-	//			}
-	//		}
-
-	//		if (!hovering)
-	//			if (canInteract) {
-	//				newInteractable.OnHover();
-	//				hovering = true;
-	//			}
-	//		currentInteractable = newInteractable;
-	//	} else {
-	//		hovering = false;
-	//		if (currentInteractable is not null)
-	//			currentInteractable.OnHoverExit();
-	//	}
-
-	//	if (Keyboard.current.eKey.wasPressedThisFrame)
-	//		OnInteract();
-    //}
