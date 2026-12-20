@@ -11,9 +11,9 @@ public class PlayerController : MonoBehaviour
         float xMaxSpeed = 2.0f;
         float zDragAcc = 2.0f;
 		*/
-    public Vector3 walkAcc = new Vector3(3.0f, 0.0f, 1.0f);
-    public Vector3 runAcc = new Vector3(3.0f, 0.0f, 3.0f);
-	public Vector3 maxSpeed = new Vector3(1.0f, 0.0f, 4.0f);
+    public Vector3 walkAcc = new Vector3(3.5f, 0.0f, 1.0f);
+    public Vector3 runAcc = new Vector3(8.0f, 0.0f, 3.0f);
+	public Vector3 maxSpeed = new Vector3(2.0f, 0.0f, 4.0f);
 	public Vector3 dragDecel = new Vector3(3.0f, 0.0f, 2.0f);
 	public float backAcc = 1.0f;
 
