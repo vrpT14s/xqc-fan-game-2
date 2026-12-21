@@ -3,7 +3,7 @@ using UnityEngine;
 public class DoorInteractable : MonoBehaviour, IInteractable
 {
 	bool open = false;
-	public float openAngle = 90f;
+	public float openAngle = 5f;
 	public float openSpeed = 2f;
 	private Quaternion _closedRotation;
 	private Quaternion _openRotation;
