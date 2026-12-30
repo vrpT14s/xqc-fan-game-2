@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
     public Vector3 walkAcc = new Vector3(3.5f, 0.0f, 1.0f);
     public Vector3 runAcc = new Vector3(8.0f, 0.0f, 3.0f);
 	public Vector3 maxSpeed = new Vector3(2.0f, 0.0f, 4.0f);
-	public Vector3 dragDecel = new Vector3(3.0f, 0.0f, 2.0f);
+	public Vector3 dragDecel = new Vector3(4.0f, 0.0f, 6.0f);
 	public float backAcc = 1.0f;
 
 	Vector3 velocity;
@@ -76,7 +76,7 @@ public class PlayerController : MonoBehaviour
         ? maxSpeed.z
         : Mathf.MoveTowards(zMaxSpeed, 1.0f, dragDecel.z * Time.deltaTime);
 
-        float BackwardsSpeed = -0.8f;
+        float BackwardsSpeed = -1f;
         float BackAcc = 1.0f;
 
         if (!movingBack)
@@ -137,5 +137,7 @@ public class PlayerController : MonoBehaviour
 
 		Vector3 pushDir = new Vector3(hit.moveDirection.x, 0, hit.moveDirection.z);
 		body.linearVelocity = pushDir * pushPower;
+		//TODO: CHANGE FROM VELOCITY CHANGER TO IMPULSE or... adjust for mass by dividing by it
+		//USE addImpulse
 	}
 }
